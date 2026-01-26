@@ -4,6 +4,8 @@ public class PlayerController : MonoBehaviour
 {
     public Vector2 moveDirection;
 
+    [SerializeField] private Rigidbody2D _rb;
+
     private void Start()
     {
         InputHandler.OnMoveInput += SetMoveDirection;
@@ -18,7 +20,7 @@ public class PlayerController : MonoBehaviour
     
     public void Move()
     {
-      
+      _rb.AddForce(moveDirection, ForceMode2D.Impulse);
     }
     
     public void JumpAction()
